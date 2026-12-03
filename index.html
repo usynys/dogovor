@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Семейный договор</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;600;700&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful family joke dressed as a serious official contract
+   IDEA: a stamped paper agreement the friends must sign before taking big sister out
+   PICTURE: live "time until home" board + blue round seal on the contract paper
+   COLOUR and TYPE: berry field, white paper, sunny yellow timer, blue stamp ink; Rubik + Inter + Caveat signatures
+   LAYOUT: header, timer + payment side by side, the paper contract, signing form, footer */
+:root{color-scheme:light dark;--bg:light-dark(#8c1846,#2a0716);--on:light-dark(#fff,#fbe7ef);--paper:light-dark(#fff,#1d1216);--ink:light-dark(#23121a,#f6e9ee);--muted:light-dark(#6d5560,#c3aab4);--line:light-dark(#eddde3,#3d2a33);--acc:#ffcf33;--accink:#23121a;--stamp:light-dark(#2340c4,#8da0ff);--warn:light-dark(#c62828,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;border:0;background:var(--acc);color:var(--accink);font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px;max-width:1120px;margin:0 auto}
+.brand{font-family:Rubik,sans-serif;font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px}
+.brand svg{width:30px;height:30px}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:12px;padding:4px}
+.lang button{min-height:40px;min-width:56px;border:0;border-radius:9px;background:transparent;color:var(--on);font-weight:700}
+.lang button[aria-pressed=true]{background:var(--acc);color:var(--accink)}
+</style>
+<header class="band" style="padding-block:0">
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#ffcf33" stroke-width="2.5"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#ffcf33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="brand">Семейный договор</span></div>
+    <div class="lang" role="group" aria-label="Язык / Тіл">
+      <button type="button" data-l="ru" aria-pressed="true">РУС</button>
+      <button type="button" data-l="kz" aria-pressed="false">ҚАЗ</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;max-width:20ch}
+.lead{font-size:17px;max-width:62ch;margin:16px 0 28px;opacity:.92}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.card{border-radius:22px;padding:clamp(20px,3vw,32px)}
+.timer{background:var(--acc);color:var(--accink);display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.timer.late{background:#ff5a5f;color:#fff}
+.tlabel{font-weight:700;font-size:17px}
+.big{font-family:Rubik,sans-serif;font-weight:800;font-size:clamp(48px,9vw,92px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.units{display:flex;gap:clamp(22px,6vw,58px);font-size:14px;font-weight:600;opacity:.75}
+.tsub{font-size:16px;font-weight:600}
+.pay{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;gap:12px}
+.pay .sum{font-family:Rubik,sans-serif;font-weight:800;font-size:clamp(36px,5vw,48px);line-height:1;white-space:nowrap}
+.muted{color:var(--muted);font-size:14px}
+.kaspi{display:flex;align-items:center;gap:12px;background:light-dark(#fff1f1,#2b181d);border:1px solid light-dark(#ffd0d0,#4a2a31);border-radius:14px;padding:12px}
+.kaspi b{display:block;font-size:19px;white-space:nowrap}
+.klogo{flex:none;width:44px;height:44px;border-radius:12px;background:#f14635;color:#fff;font:800 20px/44px Rubik,sans-serif;text-align:center}
+.draft{font-size:13px;background:light-dark(#fff6d6,#3a3010);color:light-dark(#6b5200,#ffe7a0);border-radius:10px;padding:8px 10px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" style="padding-top:clamp(16px,2vw,28px)">
+  <div class="wrap">
+    <h1 data-t="title">Договор о присмотре за ребёнком на время прогулки</h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="grid">
+      <div class="card timer" id="timer" aria-live="polite">
+        <div class="tlabel" id="tlabel"></div>
+        <div>
+          <div class="big" id="big">00:00:00</div>
+          <div class="units"><span data-t="uh"></span><span data-t="um"></span><span data-t="us"></span></div>
+        </div>
+        <div class="tsub" id="tsub"></div>
+      </div>
+      <div class="card pay">
+        <div class="muted" data-t="payTitle"></div>
+        <div><span class="sum" id="sum"></span> <span class="muted" data-t="perEvening"></span></div>
+        <div class="kaspi">
+          <div class="klogo" aria-hidden="true">K</div>
+          <div><span class="muted" data-t="kaspiLabel"></span><b id="kaspiNum"></b><span class="muted" id="kaspiName"></span></div>
+        </div>
+        <button class="btn" id="copyNum" type="button" data-t="copyNum"></button>
+        <div class="muted" data-t="how"></div>
+        <div class="draft" id="draft" data-t="draft" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.paper{position:relative;background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(22px,4.5vw,56px);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.paper h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;max-width:16ch}
+.parties{margin:18px 0 8px;max-width:64ch;color:var(--muted)}
+.parties b{color:var(--ink)}
+.seal{position:absolute;top:clamp(14px,3vw,34px);right:clamp(14px,3vw,40px);width:clamp(96px,15vw,150px);height:auto;color:var(--stamp);transform:rotate(-12deg);opacity:.9}
+.cl{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.cl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:18px 0;border-top:1px solid var(--line)}
+.cl .n{grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--bg);color:#fff;font:700 15px/36px Rubik,sans-serif;text-align:center}
+.cl h3{font-size:18px;font-weight:600}
+.cl p{margin:0;font-size:16px}
+@media(max-width:760px){.cl{grid-template-columns:minmax(0,1fr)}.paper h2{max-width:11ch}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap paper">
+    <svg class="seal" viewBox="0 0 160 160" aria-hidden="true">
+      <defs><path id="ring" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+      <circle cx="80" cy="80" r="74" fill="none" stroke="currentColor" stroke-width="4"/>
+      <circle cx="80" cy="80" r="44" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <text font-family="Rubik,sans-serif" font-weight="800" font-size="14.5" letter-spacing="1.5" fill="currentColor"><textPath href="#ring" id="sealText">СЕСТРА ОДОБРИЛА • ДОГОВОР В СИЛЕ •</textPath></text>
+      <path d="M62 82l12 12 26-28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2 data-t="docTitle"></h2>
+    <p class="parties" id="parties"></p>
+    <ol class="cl" id="clauses"></ol>
+  </div>
+</section>
+
+<style>
+.sign .paper{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sign h2{max-width:none}
+form{display:flex;flex-direction:column;gap:16px;margin-top:14px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+input[type=text]{min-height:48px;font:16px Inter,sans-serif;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+input[type=text]:focus{border-color:var(--stamp);outline:none}
+.chk{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 12px;border-radius:12px;background:light-dark(#faf3f6,#271a20);cursor:pointer}
+.chk input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--bg);flex:none}
+.padwrap{position:relative}
+#pad{display:block;width:100%;height:170px;border:2px dashed var(--line);border-radius:14px;touch-action:none;color:var(--stamp);background:light-dark(#fdfbfc,#20151a)}
+.padhint{position:absolute;left:16px;bottom:12px;font:600 22px Caveat,cursive;color:var(--muted);pointer-events:none}
+.padwrap .clear{position:absolute;top:8px;right:8px;min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:14px}
+.err{color:var(--warn);font-weight:600;min-height:1.5em;margin:0}
+.sign .btn.main{background:var(--bg);color:#fff;font-size:17px;justify-content:center;min-height:52px}
+.ok{border:2px solid var(--stamp);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ok textarea{width:100%;min-height:150px;font:15px/1.5 Inter,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);resize:vertical}
+.ok .row{display:flex;flex-wrap:wrap;gap:10px}
+.ok .btn.ghost{color:var(--ink)}
+.list{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:10px}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden}
+.list .nm{font:600 26px/1.1 Caveat,cursive}
+.list img{grid-column:1;max-height:56px;max-width:180px}
+.list .tm{font-size:13px;color:var(--muted);grid-column:1}
+.list .x{grid-row:1/span 3;grid-column:2;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:20px}
+.list .mini{position:absolute;right:62px;top:50%;width:70px;transform:translateY(-50%) rotate(-14deg);color:var(--stamp);opacity:.55;pointer-events:none}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0}
+.steps{margin-top:18px;border-radius:16px;padding:20px;background:light-dark(#faf3f6,#271a20)}
+.steps h3{font-size:20px}
+.steps ol{margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+#ok:not([hidden])~.steps{display:none}
+@media(max-width:860px){.sign .paper{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sign" style="padding-top:0">
+  <div class="wrap paper">
+    <div>
+      <h2 data-t="signTitle"></h2>
+      <p class="muted" style="margin:10px 0 0;font-size:16px" data-t="signLead"></p>
+      <form id="form" novalidate>
+        <label class="f"><span data-t="nameL"></span><input type="text" id="name" autocomplete="given-name" maxlength="40"></label>
+        <label class="chk"><input type="checkbox" class="c"><span data-t="c1"></span></label>
+        <label class="chk"><input type="checkbox" class="c"><span data-t="c2"></span></label>
+        <label class="chk"><input type="checkbox" class="c"><span data-t="c3"></span></label>
+        <div>
+          <div class="f" style="font-weight:600;font-size:15px;margin-bottom:6px" data-t="padL"></div>
+          <div class="padwrap"><canvas id="pad" aria-label="Подпись"></canvas><span class="padhint" id="padhint" data-t="padHint"></span><button type="button" class="clear" id="clear" data-t="clear"></button></div>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn main" type="submit" data-t="signBtn"></button>
+      </form>
+    </div>
+    <div>
+      <div class="ok" id="ok" hidden>
+        <strong data-t="okTitle"></strong>
+        <textarea id="msg" readonly aria-label="Сообщение"></textarea>
+        <div class="row">
+          <button class="btn" type="button" id="copyMsg" data-t="copyMsg"></button>
+          <a class="btn" id="tg" target="_blank" rel="noopener" data-t="tg" style="background:#2aabee;color:#fff"></a>
+          <a class="btn ghost" id="wa" target="_blank" rel="noopener" data-t="wa"></a>
+        </div>
+        <span class="muted" id="waNote" data-t="waNote" hidden></span>
+      </div>
+      <div class="steps" id="steps">
+        <h3 data-t="howTitle"></h3>
+        <ol id="stepList"></ol>
+      </div>
+      <div id="admin" hidden>
+        <h3 style="font-size:20px;margin-top:18px" data-t="listTitle"></h3>
+        <ul class="list" id="list"></ul>
+        <p class="note" data-t="storeNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-top:0;text-align:center;opacity:.85;font-size:15px" data-t="foot"></footer>
+
+<script>
+{
+/* ===== НАСТРОЙКИ: меняйте здесь ===== */
+const CFG={
+  nanny:"Балнұр",     // имя младшей сестры
+  draft:true,        // false — убрать пометку «черновик»
+  admin:"bn-8417",   // секретная метка: список подписей виден только по ссылке …/#bn-8417
+  kaspi:"+7 777 969 1355", // номер Kaspi младшей сестры
+  pay:5000,          // оплата за вечер, ₸
+  start:"18:00",     // с какого времени можно гулять
+  end:"23:00",       // во сколько сестра должна быть дома
+  step:30,           // штраф за каждые N минут опоздания
+  fine:1000,         // размер штрафа, ₸
+  extra:1000,        // продление на 1 час, ₸
+  graceH:6           // сколько часов после конца показывать опоздание
+};
+const T={
+ru:{brand:"Семейный договор",title:"Договор о присмотре за ребёнком на время прогулки",
+lead:"Старшая сестра идёт гулять с подругами. Пока её нет, за ребёнком смотрит младшая сестра. Подруги, которые зовут старшую сестру гулять, принимают условия ниже.",
+left:"До возвращения домой",pre:"До начала прогулки",late:"Опоздание! Старшая сестра должна быть дома",
+allowed:"Гулять можно с {start} до {end}",fineNow:"Штраф уже: {x}",uh:"часов",um:"минут",us:"секунд",
+payTitle:"Оплата младшей сестре",perEvening:"за вечер",kaspiLabel:"Kaspi Gold младшей сестры",copyNum:"Скопировать номер",copied:"Скопировано ✓",copyFail:"Выделите и скопируйте вручную",
+how:"Kaspi → Переводы → Клиенту Kaspi → по номеру телефона",nannyPh:"Младшая сестра",numPh:"+7 (7__) ___-__-__",
+draft:"Черновик: сумма и время пока примерные — их заменят на настоящие.",
+docTitle:"Условия договора",
+parties:"<b>Сторона 1:</b> младшая сестра{nanny}, которая смотрит за ребёнком. <b>Сторона 2:</b> подруги старшей сестры (далее «Подруги»). <b>Предмет договора</b> — старшая сестра, которую Подруги забирают гулять.",
+cl:[["Накормить старшую сестру","Подруги, которые позвали старшую сестру гулять, обязательно кушают вместе с ней: кафе, ресторан или что-нибудь вкусное по дороге — неважно где. Домой она возвращается сытой, а не голодной."],
+["Оплата","Подруги переводят младшей сестре {pay} на Kaspi до того, как старшая сестра выйдет из дома. Нет перевода — никто никуда не идёт."],
+["Время прогулки","Старшая сестра гуляет с {start} до {end}. Ровно в {end} она дома, а не «уже выезжаю»."],
+["Штраф за опоздание","За каждые {step} минут опоздания — {fine} младшей сестре. Считается по таймеру на этой странице."],
+["Продление","Задержаться можно, только если младшая сестра согласна. Каждый дополнительный час — {extra}."],
+["Связь","Старшая сестра отвечает на звонок младшей в течение 5 минут. Если ребёнок плачет или не засыпает — выходит на связь сразу."],
+["Домой на такси","Подруги возвращают старшую сестру домой на такси, целой и в хорошем настроении. Такси оплачивают Подруги."],
+["Права младшей сестры","Пока ребёнок спит, она имеет право на сериалы, телефон и тишину. Разбросанные ребёнком игрушки — не её зона ответственности."],
+["Бонусы","Шоколадка, чаевые и слова благодарности приветствуются и повышают шансы на следующую прогулку."],
+["Нарушение договора","Если условия нарушены, младшая сестра вправе в следующий раз не сидеть с ребёнком."]],
+seal:"СЕСТРА ОДОБРИЛА • ДОГОВОР В СИЛЕ •",
+signTitle:"Подписать договор",signLead:"Каждая подруга вписывает имя, отмечает пункты и ставит подпись пальцем или мышкой.",
+nameL:"Ваше имя",c1:"Я перевела оплату младшей сестре на Kaspi",c2:"Мы вместе покушаем со старшей сестрой",c3:"Старшая сестра будет дома вовремя",
+padL:"Подпись",padHint:"распишитесь здесь",clear:"Стереть",signBtn:"Подписать договор",
+eName:"Впишите имя",eChk:"Отметьте все три пункта",ePad:"Поставьте подпись",
+okTitle:"Договор подписан! Отправьте подтверждение младшей сестре:",copyMsg:"Скопировать сообщение",wa:"Открыть WhatsApp",waNote:"Кнопка WhatsApp заработает, когда будет указан номер младшей сестры.",
+msg:"Семейный договор подписан\nПодруга: {name}\n✓ Оплата {pay} переведена на Kaspi\n✓ Покушаем вместе со старшей сестрой\n✓ Старшая сестра будет дома до {end}\nОпоздание: {fine} за каждые {step} минут",tg:"Отправить в Telegram",
+listTitle:"Уже подписали",empty:"Пока никто не подписал.",del:"Удалить",
+storeNote:"Этот список видно только по вашей секретной ссылке. В нём подписи, сделанные на этом устройстве.",howTitle:"Как подписать",steps:["Впишите своё имя","Отметьте все три пункта","Распишитесь пальцем или мышкой","Отправьте подтверждение в Telegram или WhatsApp"],
+foot:"Шуточный семейный договор. Составлен с любовью."},
+kz:{brand:"Отбасылық шарт",title:"Серуен уақытында баланы қарау туралы шарт",
+lead:"Үлкен әпке құрбыларымен серуенге шығады. Ол жоқта баласын кіші сіңлісі қарайды. Оны серуенге шақыратын құрбылар төмендегі шарттарға келіседі.",
+left:"Үйге қайтуға дейін",pre:"Серуен басталғанға дейін",late:"Кешікті! Әпке үйде болуы керек",
+allowed:"Серуенге рұқсат: сағат {start} – {end}",fineNow:"Айыппұл: {x}",uh:"сағат",um:"минут",us:"секунд",
+payTitle:"Сіңліге төлем",perEvening:"бір кеш үшін",kaspiLabel:"Сіңлінің Kaspi Gold",copyNum:"Нөмірді көшіру",copied:"Көшірілді ✓",copyFail:"Белгілеп, қолмен көшіріңіз",
+how:"Kaspi → Аударымдар → Kaspi клиентіне → телефон нөмірі бойынша",nannyPh:"Кіші сіңлі",numPh:"+7 (7__) ___-__-__",
+draft:"Жоба: сомасы мен уақыты әзірге үлгі — нақтысына ауыстырылады.",
+docTitle:"Шарттың талаптары",
+parties:"<b>1-тарап:</b> баланы қарайтын кіші сіңлі{nanny}. <b>2-тарап:</b> үлкен әпкенің құрбылары (бұдан әрі «Құрбылар»). <b>Шарттың нысаны</b> — Құрбылар серуенге алып шығатын үлкен әпке (бұдан әрі «Әпке»).",
+cl:[["Әпкені тамақтандыру","Әпкені серуенге шақырған Құрбылар міндетті түрде онымен бірге тамақтанады: кафе, мейрамхана немесе жолда бір дәмді нәрсе — қай жерде болса да. Әпке үйге аш емес, тоқ болып қайтады."],
+["Төлем","Әпке үйден шықпай тұрып Құрбылар сіңліге Kaspi арқылы {pay} аударады. Аударым болмаса — ешкім ешқайда бармайды."],
+["Серуен уақыты","Әпке сағат {start} мен {end} аралығында серуендейді. Сағат {end} болғанда ол үйде отыруы керек, «жолдамын» деп емес."],
+["Кешіккені үшін айыппұл","Әр {step} минут кешігу үшін сіңліге {fine}. Осы беттегі таймер бойынша есептеледі."],
+["Уақытты ұзарту","Сіңлі келіссе ғана кешігуге болады. Әр қосымша сағат — {extra}."],
+["Байланыс","Әпке сіңлісінің қоңырауына 5 минут ішінде жауап береді. Бала жыласа немесе ұйықтамаса — бірден хабарласады."],
+["Үйге таксимен","Құрбылар Әпкені үйге таксимен, аман-есен және көңілді күйде жеткізеді. Таксиді Құрбылар төлейді."],
+["Сіңлінің құқықтары","Бала ұйықтап жатқанда ол сериал көруге, телефон ұстауға және тыныштыққа құқылы. Бала шашып тастаған ойыншықтар — оның жауапкершілігі емес."],
+["Бонустар","Шоколад, шай-пұл және алғыс сөздер құпталады — келесі серуенге рұқсат алу мүмкіндігін арттырады."],
+["Шартты бұзу","Шарт бұзылса, сіңлі келесі жолы баланы қараудан бас тартуға құқылы."]],
+seal:"СІҢЛІ МАҚҰЛДАДЫ • ШАРТ КҮШІНДЕ •",
+signTitle:"Шартқа қол қою",signLead:"Әр құрбы атын жазып, тармақтарды белгілеп, саусақпен немесе тінтуірмен қол қояды.",
+nameL:"Атыңыз",c1:"Сіңліге төлемді Kaspi арқылы аудардым",c2:"Әпкемен бірге тамақтанамыз",c3:"Әпке үйге уақытында келеді",
+padL:"Қолы",padHint:"осында қол қойыңыз",clear:"Өшіру",signBtn:"Шартқа қол қою",
+eName:"Атыңызды жазыңыз",eChk:"Үш тармақтың бәрін белгілеңіз",ePad:"Қол қойыңыз",
+okTitle:"Шартқа қол қойылды! Сіңліге растау жіберіңіз:",copyMsg:"Хабарламаны көшіру",wa:"WhatsApp ашу",waNote:"Сіңлінің нөмірі көрсетілгенде WhatsApp батырмасы жұмыс істейді.",
+msg:"Отбасылық шартқа қол қойылды\nҚұрбы: {name}\n✓ {pay} Kaspi арқылы аударылды\n✓ Әпкемен бірге тамақтанамыз\n✓ Әпке сағат {end} болғанша үйде болады\nКешіккені үшін: әр {step} минутқа {fine}",tg:"Telegram-ға жіберу",
+listTitle:"Қол қойғандар",empty:"Әзірге ешкім қол қойған жоқ.",del:"Өшіру",
+storeNote:"Бұл тізім тек сіздің құпия сілтемеңіз арқылы көрінеді. Мұнда осы құрылғыда қойылған қолдар сақталады.",howTitle:"Қалай қол қою керек",steps:["Атыңызды жазыңыз","Үш тармақтың бәрін белгілеңіз","Саусақпен немесе тінтуірмен қол қойыңыз","Растауды Telegram немесе WhatsApp арқылы жіберіңіз"],
+foot:"Отбасылық әзіл шарт. Сүйіспеншілікпен жасалған."}};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n.toLocaleString('ru-RU')+' ₸';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('dn-lang','ru');if(!T[lang])lang='ru';
+let signed=store.get('dn-signed',[]);if(!Array.isArray(signed))signed=[];
+const t=k=>T[lang][k];
+const fill=(s,x={})=>s.replace(/\{(\w+)\}/g,(m,k)=>{const v={pay:money(CFG.pay),fine:money(CFG.fine),extra:money(CFG.extra),start:CFG.start,end:CFG.end,step:CFG.step,nanny:CFG.nanny?' '+esc(CFG.nanny):'',...x}[k];return v==null?m:v});
+const digits=CFG.kaspi.replace(/\D/g,'');
+
+function render(){
+  document.documentElement.lang=lang==='kz'?'kk':'ru';
+  document.title=t('brand');
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=fill(t(el.dataset.t))});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  $('#parties').innerHTML=fill(t('parties'));
+  $('#clauses').innerHTML=t('cl').map((c,i)=>`<li><span class="n">${i+1}</span><h3>${esc(c[0])}</h3><p>${esc(fill(c[1]))}</p></li>`).join('');
+  $('#sealText').textContent=t('seal');
+  $('#sum').textContent=money(CFG.pay);
+  $('#kaspiNum').textContent=CFG.kaspi||t('numPh');
+  $('#kaspiName').textContent=CFG.nanny||t('nannyPh');
+  $('#copyNum').disabled=!digits;
+  $('#draft').hidden=!CFG.draft;
+  $('#padhint').hidden=ink;
+  $('#stepList').innerHTML=t('steps').map(x=>`<li>${esc(x)}</li>`).join('');
+  renderList();tick();
+}
+const checkAdmin=()=>{$('#admin').hidden=location.hash!=='#'+CFG.admin};
+addEventListener('hashchange',checkAdmin);checkAdmin();
+
+/* ===== Таймер ===== */
+const at=(base,hm)=>{const[h,m]=hm.split(':').map(Number);const d=new Date(base);d.setHours(h,m,0,0);return d};
+function state(now){
+  for(const off of[-1,0]){const b=new Date(now);b.setDate(b.getDate()+off);const s=at(b,CFG.start);const e=at(b,CFG.end);if(e<=s)e.setDate(e.getDate()+1);
+    if(now>=s&&now<e)return{k:'on',ms:e-now};
+    if(now>=e&&now-e<CFG.graceH*36e5)return{k:'late',ms:now-e};}
+  const s=at(now,CFG.start);if(s<=now)s.setDate(s.getDate()+1);return{k:'pre',ms:s-now};
+}
+const p2=n=>String(n).padStart(2,'0');
+function tick(){
+  const st=state(new Date());const sec=Math.floor(st.ms/1000);
+  $('#big').textContent=`${p2(Math.floor(sec/3600))}:${p2(Math.floor(sec%3600/60))}:${p2(sec%60)}`;
+  $('#timer').classList.toggle('late',st.k==='late');
+  $('#tlabel').textContent=t(st.k==='on'?'left':st.k==='pre'?'pre':'late');
+  $('#tsub').textContent=st.k==='late'?fill(t('fineNow'),{x:money(Math.ceil(sec/60/CFG.step)*CFG.fine)}):fill(t('allowed'));
+}
+const clock=setInterval(tick,1000);
+
+/* ===== Копирование ===== */
+async function copy(text,btn,key){
+  try{await navigator.clipboard.writeText(text);btn.textContent=t('copied')}catch(e){btn.textContent=t('copyFail')}
+  setTimeout(()=>{btn.textContent=t(key)},1800);
+}
+$('#copyNum').addEventListener('click',e=>copy(CFG.kaspi,e.currentTarget,'copyNum'));
+$('#copyMsg').addEventListener('click',e=>{$('#msg').select();copy($('#msg').value,e.currentTarget,'copyMsg')});
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;store.set('dn-lang',lang);render();if(!$('#ok').hidden)showMsg(lastName)}));
+
+/* ===== Подпись ===== */
+const cv=$('#pad'),cx=cv.getContext('2d');let ink=false,drawing=false,lastW=0,lastName='';
+function size(){const r=cv.getBoundingClientRect();if(Math.round(r.width)===lastW)return;lastW=Math.round(r.width);const d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);ink=false;$('#padhint').hidden=false}
+const padRO=new ResizeObserver(size);padRO.observe(cv);
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointerdown',e=>{drawing=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}const p=pos(e);cx.strokeStyle=getComputedStyle(cv).color;cx.lineWidth=2.6;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x+.1,p.y+.1);cx.stroke();ink=true;$('#padhint').hidden=true});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);cx.lineTo(p.x,p.y);cx.stroke()});
+['pointerup','pointercancel','pointerleave'].forEach(n=>cv.addEventListener(n,()=>{drawing=false}));
+function clearPad(){cx.clearRect(0,0,cv.width,cv.height);ink=false;$('#padhint').hidden=false}
+$('#clear').addEventListener('click',clearPad);
+
+function showMsg(name){
+  lastName=name;const m=fill(t('msg'),{name});
+  $('#msg').value=m;$('#ok').hidden=false;
+  $('#tg').href=`https://t.me/share/url?url=${encodeURIComponent(m)}`;
+  const wa=$('#wa');
+  if(digits.length>=10){wa.href=`https://wa.me/${digits}?text=${encodeURIComponent(m)}`;wa.removeAttribute('aria-disabled');$('#waNote').hidden=true}
+  else{wa.removeAttribute('href');wa.setAttribute('aria-disabled','true');$('#waNote').hidden=false}
+}
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#name').value.trim();const err=$('#err');
+  if(!name){err.textContent=t('eName');$('#name').focus();return}
+  if([...document.querySelectorAll('.c')].some(c=>!c.checked)){err.textContent=t('eChk');return}
+  if(!ink){err.textContent=t('ePad');return}
+  err.textContent='';
+  signed.unshift({n:name,t:Date.now(),img:cv.toDataURL('image/png')});
+  store.set('dn-signed',signed);
+  showMsg(name);
+  $('#form').reset();clearPad();renderList();
+  $('#ok').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+const miniSeal=`<svg class="mini" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="72" fill="none" stroke="currentColor" stroke-width="6"/><path d="M50 82l20 20 40-44" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function renderList(){
+  const L=$('#list');
+  if(!signed.length){L.innerHTML=`<li class="muted" style="display:block">${esc(t('empty'))}</li>`;return}
+  L.innerHTML=signed.map((s,i)=>{
+    const img=typeof s.img==='string'&&s.img.startsWith('data:image/png')?`<img src="${esc(s.img)}" alt="">`:'';
+    const d=new Date(s.t);const when=`${p2(d.getDate())}.${p2(d.getMonth()+1)} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+    return `<li><span class="nm">${esc(s.n)}</span>${img}<span class="tm">${esc(when)}</span>${miniSeal}<button type="button" class="x" data-i="${i}" aria-label="${esc(t('del'))}">×</button></li>`}).join('');
+}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;signed.splice(+b.dataset.i,1);store.set('dn-signed',signed);renderList()});
+
+render();
+}
+</script>
+</body>
+</html>
